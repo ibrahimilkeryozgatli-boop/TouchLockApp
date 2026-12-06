@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.touchlock">
+
+    <!-- Ekranın üzerinde kilit katmanı gösterebilmek için gereken izin -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+        <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_lock"
+        android:label="Dokunmatik Kilidi"
+        android:roundIcon="@drawable/ic_lock"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+
+        <!-- Uygulama açıldığında ilk çalışacak ekran -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="intent.action.MAIN" />
+                <category android:name="intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Bildirim paneline (Hızlı Ayarlar) tuş ekleyecek servis -->
+        <service
+            android:name=".LockTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_lock"
+            android:label="Dokunmatik Kilidi"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Dokunmatiği bloke edecek arka plan servisi -->
+        <service
+            android:name=".TouchBlockService"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
